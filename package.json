@@ -1,0 +1,59 @@
+{
+  "name": "extension-ai",
+  "displayName": "Extension-AI",
+  "description": "",
+  "version": "0.0.1",
+  "icon": "images/icono.svg",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:extension-ai.ask"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ai-agent-panel",
+          "title": "Agente IA",
+          "icon": "images/icono.svg"
+        }
+      ]
+    },
+    "views": {
+      "ai-agent-panel": [
+        {
+          "type": "webview",
+          "id": "extension-ai.chatView",
+          "name": "Chat IA"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "extension-ai.ask",
+        "title": "Preguntarle al Agente IA"
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.120.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.101.0"
+  }
+}
